@@ -14,6 +14,8 @@ const TOPICS = {
   gaming: ["videojuegos en español", "gameplay español"],
   learn: ["español para principiantes", "frases en español", "conversación lenta español"],
 };
+// Tune these: more videos per load = fewer API searches, but a slower first load.
+const PER_LOAD = 10, TRY_PER_LOAD = 14;
 const cache = new Map(); // survives while the function instance is warm
 
 class HttpError extends Error { constructor(status, msg) { super(msg); this.status = status; } }
@@ -32,7 +34,7 @@ async function gget(url) {
 async function search(q, key) {
   const before = new Date(Date.now() - Math.random() * 700 * 864e5).toISOString();
   const u = new URL("https://www.googleapis.com/youtube/v3/search");
-  Object.entries({ part: "id", type: "video", maxResults: 30, q, relevanceLanguage: "es", videoEmbeddable: "true",
+  Object.entries({ part: "id", type: "video", maxResults: 50, q, relevanceLanguage: "es", videoEmbeddable: "true",
     videoDuration: "short", videoCaption: "closedCaption", safeSearch: "moderate", publishedBefore: before, key })
     .forEach(([k, v]) => u.searchParams.set(k, v));
   return (await gget(u)).items.map((i) => i.id.videoId);
@@ -94,9 +96,9 @@ module.exports = async (req, res) => {
     const seen = new Set((body.seen || []).slice(-600));
     const q = shuffle(interests.flatMap((i) => TOPICS[i]))[0]; // one search per call keeps the free YouTube quota (~100 searches/day) going
     const ids = (await search(q, key)).filter((id) => !seen.has(id));
-    const vids = ids.length ? (await details(ids.slice(0, 20), key)).slice(0, 8) : [];
+    const vids = ids.length ? (await details(ids.slice(0, 50), key)).slice(0, TRY_PER_LOAD) : [];
     const built = await Promise.all(vids.map((v) => build(v).catch((e) => { console.log("build fail", v.id, e.message); return null; })));
-    const videos = built.filter(Boolean).slice(0, 6).map(({ id, title, lines }) => ({ id, title, lines }));
+    const videos = built.filter(Boolean).slice(0, PER_LOAD).map(({ id, title, lines }) => ({ id, title, lines }));
     res.status(200).json({ videos });
   } catch (e) {
     res.status(e.status || 500).json({ error: e.message || "Server error" });

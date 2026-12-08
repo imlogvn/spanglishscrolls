@@ -1,10 +1,6 @@
 {
+  "functions": { "api/feed.js": { "maxDuration": 60 } },
   "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin-allow-popups" }
-      ]
-    }
+    { "source": "/(.*)", "headers": [ { "key": "Cross-Origin-Opener-Policy", "value": "same-origin-allow-popups" } ] }
   ]
 }

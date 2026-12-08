@@ -1,28 +1,28 @@
-# Spanglish Scrolls: deploy guide
+# Spanglish Scrolls: 100% free setup (Firebase Spark + Vercel Hobby)
 
-## One-time Firebase setup (project: spanglishscrolls)
+No Cloud Functions, no Cloud Translation, no billing account.
+
+## 1. Firebase (free Spark plan, project: spanglishscrolls)
 1. Authentication > Sign-in method > enable **Google**.
-2. Firestore Database > **Create database** (production mode, any region).
-3. Upgrade to the **Blaze** plan (pay-as-you-go). Cloud Functions require it. Typical personal use costs cents.
-4. Google Cloud console (same project) > APIs & Services > Library: enable **YouTube Data API v3** and **Cloud Translation API**.
-5. APIs & Services > Credentials > Create credentials > API key. Copy it. (Do not reuse the web key in index.html.)
+2. Authentication > Settings > Authorized domains > add your Vercel domain (e.g. your-app.vercel.app, no https://).
+3. Firestore Database > Create database (production mode).
+4. Firestore > Rules tab > paste the contents of `firestore.rules` > Publish.
 
-## Deploy
-```
-npm install -g firebase-tools
-firebase login
-firebase functions:secrets:set GOOGLE_API_KEY --project spanglishscrolls     # paste the key from step 5
-firebase deploy --project spanglishscrolls
-```
-Your app is live at https://spanglishscrolls.web.app (already an authorized sign-in domain).
+## 2. YouTube API key (free, no card needed)
+Google Cloud console (project spanglishscrolls) > APIs & Services > Library > enable **YouTube Data API v3**,
+then Credentials > Create credentials > API key. Free quota: 10,000 units/day (each feed load costs ~100).
+
+## 3. Vercel (free Hobby plan)
+1. Push these files to GitHub (keep the `api` folder as a folder), import the repo in Vercel, framework preset "Other".
+2. Settings > Environment Variables > add `YOUTUBE_API_KEY` = your key from step 2. Then Redeploy.
 
 ## How it works
-- Sign in with Google, pick interests; interests, seen videos and saved words are stored in Firestore users/{uid}.
-- The `getFeed` Cloud Function searches YouTube for embeddable Spanish videos (under 4 min) that have Spanish captions,
-  pulls the transcript, translates it to English, caches it in Firestore, and returns videos you haven't seen.
-- Captions in the bottom 20% sync to the YouTube player's playback time.
+- `api/feed.js` is a free Vercel serverless function: checks your Firebase login, searches YouTube for embeddable
+  Spanish videos (under 4 min) with Spanish captions, pulls the transcript, translates it to English with a free
+  keyless endpoint (MyMemory fallback), and returns videos you haven't seen.
+- Interests, seen videos and saved words are saved in Firestore under your account.
 
 ## Troubleshooting
-- "Couldn't load videos: Google API..." : the API isn't enabled or the key is wrong (steps 4-5), then re-run the secrets command and `firebase deploy --only functions --project spanglishscrolls`.
-- Videos with no captions are skipped automatically. If YouTube temporarily blocks transcript fetching, retry later.
-- Watch function logs: `firebase functions:log`.
+- "Server is missing YOUTUBE_API_KEY": add the variable and redeploy.
+- "YouTube API: quotaExceeded": the free daily quota is used up; it resets daily.
+- No videos / transcript errors: YouTube sometimes blocks transcript fetching from server IPs; try again later.

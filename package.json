@@ -1,0 +1,6 @@
+{
+  "name": "spanglish-scrolls",
+  "private": true,
+  "engines": { "node": "20.x" },
+  "dependencies": { "youtube-transcript": "^1.2.1" }
+}

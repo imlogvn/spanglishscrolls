@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b10"><title>Spanglish Scrolls</title>
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#050507;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+.phone{position:relative;width:100%;height:100dvh;background:#0b0b10;overflow:hidden}
+@media (min-width:768px) and (pointer:fine){
+ body{background:radial-gradient(circle at 50% 30%,#1c1c2b,#050507)}
+ .phone{width:390px;height:min(844px,94vh);border:10px solid #16161d;border-radius:46px;box-shadow:0 0 0 2px #2c2c38,0 30px 80px #000}}
+.screen{position:absolute;inset:0;display:none;flex-direction:column}.screen.on{display:flex}
+button{font:inherit;cursor:pointer}
+#login{align-items:center;justify-content:center;text-align:center;padding:32px;background:linear-gradient(160deg,#d62839,#f4a300 55%,#1b998b)}
+#login h1{font-size:38px;line-height:1.05;margin-bottom:10px}#login p{opacity:.92;margin-bottom:34px;max-width:280px}
+.gbtn{background:#fff;color:#222;border:0;border-radius:999px;padding:14px 24px;font-size:16px;font-weight:600;display:flex;gap:10px;align-items:center}
+#note{margin-top:18px;font-size:13px;max-width:290px;min-height:18px}
+.top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:linear-gradient(#000a,#0000)}
+.logo{font-weight:800;font-size:17px}.logo span{color:#f4a300}
+.pill{background:#ffffff22;color:#fff;border:0;border-radius:999px;padding:7px 13px;font-size:13px}
+#feed{flex:1;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}#feed::-webkit-scrollbar{display:none}
+.card{height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column}
+.stage{flex:1;position:relative;background:#000;overflow:hidden}
+.stage .yt,.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tap{position:absolute;inset:0;z-index:2}
+.badge{position:absolute;left:12px;bottom:10px;z-index:3;font-size:11px;background:#000a;padding:4px 9px;border-radius:99px;max-width:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.cap{height:20%;min-height:130px;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));background:#0b0b10;border-top:1px solid #ffffff1a;display:flex;flex-direction:column;justify-content:center;gap:6px;position:relative;text-align:center}
+.es{font-size:20px;font-weight:700;line-height:1.25}.en{font-size:15px;color:#f4c15d;line-height:1.3}.es,.en{transition:opacity .15s}
+.save{position:absolute;right:12px;top:8px;background:none;border:0;color:#fff;font-size:22px;opacity:.8}.save.on{color:#ff4d6d;opacity:1}
+.prog{position:absolute;left:0;top:0;height:2px;background:#f4a300;width:0}
+.status{align-items:center;justify-content:center;text-align:center;padding:30px;gap:14px;color:#ccc}
+.status button{background:#f4a300;color:#000;border:0;border-radius:999px;padding:10px 20px;font-weight:700}
+.ov{position:absolute;inset:0;z-index:20;display:none;background:#0b0b10;flex-direction:column}.ov.on{display:flex}
+#start{background:#000c;align-items:center;justify-content:center;gap:10px;font-size:18px;font-weight:600;cursor:pointer}#start small{font-weight:400;opacity:.7;font-size:13px}
+.ov header{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 12px;font-weight:700;font-size:18px}
+.body{flex:1;overflow:auto;padding:0 16px 16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 20px}
+.chip{background:#ffffff14;border:2px solid transparent;color:#fff;border-radius:999px;padding:10px 16px;font-size:15px}.chip.on{border-color:#f4a300;background:#f4a30033}
+.go{background:#f4a300;color:#000;border:0;border-radius:999px;padding:13px 26px;font-weight:700;font-size:16px}.go:disabled{opacity:.4}
+.w{padding:12px 0;border-bottom:1px solid #ffffff14;display:flex;justify-content:space-between;gap:10px}.w b{display:block}.w span{color:#f4c15d;font-size:14px}.w button{background:none;border:0;color:#888;font-size:18px}
+.row{display:flex;gap:10px;padding:0 16px 18px}
+</style></head><body>
+<div class="phone">
+ <section class="screen on" id="login">
+  <h1>Spanglish<br>Scrolls</h1><p>Scroll Spanish videos. Learn real vocabulary from live captions and translations.</p>
+  <button class="gbtn" id="gbtn"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.100 7-17.600z"/><path fill="#FBBC05" d="M10.5 28.7A14.500 14.500 0 0 1 9.500 24c0-1.600.3-3.200.8-4.700l-7.900-6.100A24 24 0 0 0 0 24c0 3.900.9 7.500 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.600-5.900c-2.100 1.400-4.900 2.300-8.300 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>Continue with Google</button>
+  <div id="note"></div>
+ </section>
+ <section class="screen" id="app">
+  <div class="top"><div class="logo">Spanglish <span>Scrolls</span></div><button class="pill" id="wbtn">Words · 0</button></div>
+  <div id="feed"></div>
+  <div class="ov" id="start">▶ Tap to start<small>Sound on for Spanish audio</small></div>
+  <div class="ov" id="pick"><header>What are you into?</header><div class="body"><p style="opacity:.7;margin-bottom:14px">Pick a few. Your feed is built from these and saved to your account.</p><div class="chips" id="chips"></div><button class="go" id="pickgo" disabled>Build my feed</button></div></div>
+  <div class="ov" id="words"><header><span>Saved words</span><button class="pill" id="wclose">Close</button></header><div class="body" id="wl"></div><div class="row"><button class="pill" id="edit">Change interests</button><button class="pill" id="signout">Sign out</button></div></div>
+ </section>
+</div>
+<script type="module">
+const cfg = {
+  apiKey: "AIzaSyC1uYi3SHafb-C-YHHdOIvq5S7spZZk_ho", authDomain: "spanglishscrolls.firebaseapp.com", projectId: "spanglishscrolls",
+  storageBucket: "spanglishscrolls.firebasestorage.app", messagingSenderId: "1005635327117",
+  appId: "1:1005635327117:web:082b2c45a022d62a733ec4", measurementId: "G-L96BR4ZEV0"
+};
+const INTERESTS = [["food","🍳 Food"],["music","🎵 Music"],["travel","✈️ Travel"],["comedy","😂 Comedy"],["sports","⚽ Sports"],["news","📰 News"],["life","🏠 Daily life"],["gaming","🎮 Gaming"],["learn","📚 Learn Spanish"]];
+const $ = s => document.querySelector(s), feed = $("#feed");
+let M, auth, db, getFeed, user, ref, profile, saveT, started = false, active = -1, ytPlayer, tick, vids = [], fetching = false, picks = new Set();
+const say = t => { $("#note").textContent = t || ""; };
+
+async function loadSDK(){
+  let err;
+  for (const v of ["13.4.0","10.12.0"]) {
+    const b = `https://www.gstatic.com/firebasejs/${v}/`;
+    try { const [app,auth,fs,fn] = await Promise.all(["app","auth","firestore","functions"].map(n => import(`${b}firebase-${n}.js`))); return {app,auth,fs,fn}; }
+    catch(e){ err = e; }
+  }
+  throw err;
+}
+(async () => {
+  try {
+    M = await loadSDK();
+    const app = M.app.initializeApp(cfg);
+    auth = M.auth.getAuth(app); db = M.fs.getFirestore(app);
+    getFeed = M.fn.httpsCallable(M.fn.getFunctions(app), "getFeed");
+    await M.auth.getRedirectResult(auth).catch(e => say("Sign-in error: " + (e.code || e.message)));
+    M.auth.onAuthStateChanged(auth, onUser);
+  } catch(e){ say("Couldn't load Firebase: " + (e.message || e) + ". Open this from your hosted URL."); }
+})();
+
+$("#gbtn").onclick = async () => {
+  if (!auth) return say("Still loading, try again in a second.");
+  say("Signing in...");
+  const p = new M.auth.GoogleAuthProvider();
+  try { await M.auth.signInWithPopup(auth, p); say(""); }
+  catch(e){
+    if (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment")
+      { try { return await M.auth.signInWithRedirect(auth, p); } catch(e2){ e = e2; } }
+    say("Sign-in failed: " + (e.code || e.message));
+  }
+};
+$("#signout").onclick = () => M.auth.signOut(auth);
+
+async function onUser(u){
+  if (!u) { stop(); user = null; $("#words").classList.remove("on"); $("#pick").classList.remove("on"); $("#app").classList.remove("on"); $("#login").classList.add("on"); feed.innerHTML = ""; vids = []; active = -1; return; }
+  user = u; ref = M.fs.doc(db, "users", u.uid);
+  try { const s = await M.fs.getDoc(ref); profile = { interests: [], seen: [], words: [], ...(s.exists() ? s.data() : {}) }; }
+  catch(e){ say("Couldn't load your account: " + (e.code || e.message) + " (is Firestore created and rules deployed?)"); return; }
+  $("#login").classList.remove("on"); $("#app").classList.add("on"); updateWords();
+  if (!started) $("#start").classList.add("on");
+  if (!profile.interests.length) openPick(); else startFeed();
+}
+function persist(){
+  clearTimeout(saveT);
+  saveT = setTimeout(() => { profile.seen = profile.seen.slice(-500); M.fs.setDoc(ref, { ...profile, updated: Date.now() }, { merge: true }).catch(e => console.warn("save failed", e)); }, 800);
+}
+
+/* Interests */
+function openPick(){
+  picks = new Set(profile.interests); const c = $("#chips"); c.innerHTML = "";
+  INTERESTS.forEach(([id, label]) => { const b = document.createElement("button"); b.className = "chip" + (picks.has(id) ? " on" : ""); b.textContent = label;
+    b.onclick = () => { picks.has(id) ? picks.delete(id) : picks.add(id); b.classList.toggle("on"); $("#pickgo").disabled = !picks.size; }; c.appendChild(b); });
+  $("#pickgo").disabled = !picks.size; $("#words").classList.remove("on"); $("#pick").classList.add("on");
+}
+$("#pickgo").onclick = () => { profile.interests = [...picks]; persist(); $("#pick").classList.remove("on"); startFeed(); };
+$("#edit").onclick = openPick;
+
+/* Feed */
+function startFeed(){ stop(); vids = []; active = -1; feed.innerHTML = ""; more(); }
+function status(msg, retry){
+  feed.querySelector(".status")?.remove();
+  const c = document.createElement("div"); c.className = "card status"; c.innerHTML = `<div></div>`; c.firstChild.textContent = msg;
+  if (retry) { const b = document.createElement("button"); b.textContent = "Try again"; b.onclick = more; c.appendChild(b); }
+  feed.appendChild(c);
+}
+async function more(){
+  if (fetching || !user) return; fetching = true;
+  status("Finding Spanish videos for you… this can take ~20 seconds the first time.");
+  try {
+    const r = await getFeed({ interests: profile.interests, seen: [...profile.seen, ...vids.map(v => v.id)] });
+    const fresh = (r.data.videos || []).filter(v => !vids.some(x => x.id === v.id));
+    feed.querySelector(".status")?.remove();
+    fresh.forEach(addCard);
+    if (!fresh.length) status(vids.length ? "That's all for now." : "No videos found. Try different interests.", true);
+  } catch(e){ status("Couldn't load videos: " + (e.message || e.code), true); }
+  fetching = false;
+}
+function addCard(v){
+  vids.push(v);
+  const c = document.createElement("div"); c.className = "card"; c.dataset.pos = vids.length - 1;
+  c.innerHTML = `<div class="stage"><div class="badge"></div></div><div class="cap"><div class="prog"></div><button class="save">♡</button><div class="es">&nbsp;</div><div class="en">&nbsp;</div></div>`;
+  c.querySelector(".badge").textContent = v.title;
+  c.querySelector(".save").onclick = () => saveLine(c);
+  feed.appendChild(c); io.observe(c);
+}
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.intersectionRatio > .7 && e.target.dataset.pos != null) activate(+e.target.dataset.pos); }), { threshold: [.7] });
+function stop(){
+  clearInterval(tick); tick = null;
+  try { ytPlayer && ytPlayer.destroy(); } catch {} ytPlayer = null;
+  document.querySelectorAll(".stage .yt,.stage .tap").forEach(n => n.remove());
+}
+function activate(pos){
+  if (pos === active) return; active = pos; stop();
+  const v = vids[pos]; if (!profile.seen.includes(v.id)) { profile.seen.push(v.id); persist(); }
+  if (pos >= vids.length - 3) more();
+  if (started) play(feed.children[pos], v);
+}
+function play(card, v){
+  const stage = card.querySelector(".stage"), d = document.createElement("div"), tap = document.createElement("div");
+  d.className = "yt"; tap.className = "tap"; stage.prepend(d); stage.append(tap);
+  tap.onclick = () => { if (ytPlayer?.getPlayerState) ytPlayer.getPlayerState() === 1 ? ytPlayer.pauseVideo() : ytPlayer.playVideo(); };
+  withYT(() => { ytPlayer = new YT.Player(d, { videoId: v.id, playerVars: { playsinline: 1, rel: 0, controls: 0, modestbranding: 1, hl: "es" },
+    events: { onReady: e => e.target.playVideo(), onError: () => feed.children[active + 1]?.scrollIntoView({ behavior: "smooth" }), onStateChange: e => { if (e.data === 0) e.target.playVideo(); } } }); });
+  let last = -1;
+  tick = setInterval(() => {
+    const t = ytPlayer?.getCurrentTime?.(); if (t == null || !v.lines.length) return;
+    let i = 0; v.lines.forEach((l, k) => { if (l.t <= t + .15) i = k; });
+    if (i !== last) { last = i; showLine(card, v.lines[i]); }
+    const nx = v.lines[i + 1] ? v.lines[i + 1].t : v.lines[i].t + 4;
+    card.querySelector(".prog").style.width = Math.max(0, Math.min(100, (t - v.lines[i].t) / (nx - v.lines[i].t) * 100)) + "%";
+  }, 200);
+}
+function showLine(card, l){
+  const es = card.querySelector(".es"), en = card.querySelector(".en"), s = card.querySelector(".save");
+  es.style.opacity = en.style.opacity = 0;
+  setTimeout(() => {
+    es.textContent = l.es; en.textContent = l.en; card._line = l;
+    const on = profile.words.some(w => w.es === l.es); s.classList.toggle("on", on); s.textContent = on ? "♥" : "♡";
+    es.style.opacity = en.style.opacity = 1;
+  }, 120);
+}
+function withYT(cb){
+  if (window.YT && YT.Player) return cb();
+  window.onYouTubeIframeAPIReady = cb;
+  if (!document.getElementById("yta")) { const s = document.createElement("script"); s.id = "yta"; s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s); }
+}
+
+/* Saved words */
+function saveLine(card){
+  const l = card._line; if (!l) return;
+  profile.words = profile.words.some(x => x.es === l.es) ? profile.words.filter(x => x.es !== l.es) : [...profile.words, { es: l.es, en: l.en }];
+  persist(); showLine(card, l); updateWords();
+}
+function updateWords(){
+  $("#wbtn").textContent = `Words · ${profile.words.length}`;
+  const wl = $("#wl"); wl.innerHTML = profile.words.length ? "" : `<p style="opacity:.6;text-align:center;padding:30px 0">Tap ♡ on a caption to save it here.</p>`;
+  profile.words.forEach((x, i) => {
+    const d = document.createElement("div"); d.className = "w"; d.innerHTML = `<div><b></b><span></span></div><button>✕</button>`;
+    d.querySelector("b").textContent = x.es; d.querySelector("span").textContent = x.en;
+    d.querySelector("button").onclick = () => { profile.words.splice(i, 1); persist(); updateWords(); };
+    wl.appendChild(d);
+  });
+}
+$("#wbtn").onclick = () => { updateWords(); $("#words").classList.add("on"); };
+$("#wclose").onclick = () => $("#words").classList.remove("on");
+$("#start").onclick = () => { started = true; $("#start").classList.remove("on"); const p = active; active = -1; if (p >= 0) activate(p); };
+</script></body></html>

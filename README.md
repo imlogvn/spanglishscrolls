@@ -11,8 +11,8 @@
 ```
 npm install -g firebase-tools
 firebase login
-firebase functions:secrets:set GOOGLE_API_KEY     # paste the key from step 5
-firebase deploy
+firebase functions:secrets:set GOOGLE_API_KEY --project spanglishscrolls     # paste the key from step 5
+firebase deploy --project spanglishscrolls
 ```
 Your app is live at https://spanglishscrolls.web.app (already an authorized sign-in domain).
 
@@ -23,6 +23,6 @@ Your app is live at https://spanglishscrolls.web.app (already an authorized sign
 - Captions in the bottom 20% sync to the YouTube player's playback time.
 
 ## Troubleshooting
-- "Couldn't load videos: Google API..." : the API isn't enabled or the key is wrong (steps 4-5), then re-run the secrets command and `firebase deploy --only functions`.
+- "Couldn't load videos: Google API..." : the API isn't enabled or the key is wrong (steps 4-5), then re-run the secrets command and `firebase deploy --only functions --project spanglishscrolls`.
 - Videos with no captions are skipped automatically. If YouTube temporarily blocks transcript fetching, retry later.
 - Watch function logs: `firebase functions:log`.

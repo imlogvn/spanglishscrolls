@@ -1,5 +1,5 @@
 {
-  "hosting":{"public":".","ignore":["firebase.json","firestore.rules","README.md","functions/**","**/.*","**/node_modules/**"]},
+  "hosting":{"public":".","ignore":["firebase.json","firestore.rules","README.md","vercel.json","functions/**","**/.*","**/node_modules/**"]},
   "functions":[{"source":"functions","codebase":"default","ignore":["node_modules",".git"]}],
   "firestore":{"rules":"firestore.rules"}
 }
